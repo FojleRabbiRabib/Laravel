@@ -2,11 +2,11 @@
 
 namespace App;
 
-use Illuminate\Support\Str;
-use Illuminate\Filesystem\Filesystem;
-use App\Markdown\GithubFlavoredMarkdownConverter;
 use Carbon\CarbonInterval;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Str;
+use Parsedown;
 
 class Documentation
 {
@@ -49,7 +49,7 @@ class Documentation
             $path = base_path('resources/docs/'.$version.'/documentation.md');
 
             if ($this->files->exists($path)) {
-                return $this->replaceLinks($version, (new GithubFlavoredMarkdownConverter())->convert($this->files->get($path)));
+                return $this->replaceLinks($version, (new Parsedown())->convert($this->files->get($path)));
             }
 
             return null;
@@ -93,7 +93,7 @@ class Documentation
             if ($this->files->exists($path)) {
                 $content = $this->files->get($path);
 
-                $content = (new GithubFlavoredMarkdownConverter())->convert($content);
+                $content = (new Parsedown())->convert($content);
 
                 return $this->replaceLinks($version, $content);
             }
@@ -193,20 +193,6 @@ class Documentation
             '12.x' => '12.x',
             '11.x' => '11.x',
             '10.x' => '10.x',
-            '9.x' => '9.x',
-            '8.x' => '8.x',
-            '7.x' => '7.x',
-            '6.x' => '6.x',
-            '5.8' => '5.8',
-            '5.7' => '5.7',
-            '5.6' => '5.6',
-            '5.5' => '5.5',
-            '5.4' => '5.4',
-            '5.3' => '5.3',
-            '5.2' => '5.2',
-            '5.1' => '5.1',
-            '5.0' => '5.0',
-            '4.2' => '4.2',
         ];
     }
 }
