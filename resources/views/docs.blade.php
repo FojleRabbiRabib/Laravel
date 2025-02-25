@@ -63,13 +63,6 @@
                                 <span class="font-medium">Laravel Reverb:</span> You can easily build dynamic, real-time Laravel applications using WebSockets. <a href="https://reverb.laravel.com" class="underline text-red-600">Laravel Reverb</a> is now available!
                             </div>
                         </template>
-                        <script>
-                            const activePromotionTemplate = document.getElementById(
-                                'promote-'+@js($promotions)[Math.floor(Math.random() * {{ count($promotions) }})]
-                            )
-
-                            activePromotionTemplate.replaceWith(activePromotionTemplate.content)
-                        </script>
                     </div>
                 </div>
             </aside>
