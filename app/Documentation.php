@@ -150,7 +150,7 @@ class Documentation
      */
     public static function replaceLinks($version, $content)
     {
-        return str_replace('%7B%7Bversion%7D%7D', $version, $content);
+        return str_replace(['%7B%7Bversion%7D%7D', '{{version}}'], $version, $content);
     }
 
     /**
