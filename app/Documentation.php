@@ -49,7 +49,7 @@ class Documentation
             $path = base_path('resources/docs/'.$version.'/documentation.md');
 
             if ($this->files->exists($path)) {
-                return $this->replaceLinks($version, (new Parsedown())->convert($this->files->get($path)));
+                return $this->replaceLinks($version, (new Parsedown())->text($this->files->get($path)));
             }
 
             return null;
@@ -93,7 +93,7 @@ class Documentation
             if ($this->files->exists($path)) {
                 $content = $this->files->get($path);
 
-                $content = (new Parsedown())->convert($content);
+                $content = (new Parsedown())->text($content);
 
                 return $this->replaceLinks($version, $content);
             }

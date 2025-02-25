@@ -55,15 +55,6 @@
         ...request()->is('docs/*') ? ['resources/js/docs.js'] : [],
     ])
 
-    @production
-        <!-- Fathom - beautiful, simple website analytics -->
-        <script src="https://cdn.usefathom.com/script.js" data-site="DVMEKBYF" defer></script>
-        <!-- / Fathom -->
-
-        <!-- Clearbit -->
-        <script async src="https://tag.clearbitscripts.com/v1/pk_97d2bf69f817feb07be42fcda1460119/tags.js" referrerpolicy="strict-origin-when-cross-origin"></script>
-    @endproduction
-
     @php
         $routesThatAreAlwaysLightMode = collect([
             'careers',
@@ -99,18 +90,6 @@
     var algolia_search_key = '{{ config('algolia.connections.main.search_key', false) }}';
     var version = '{{ isset($currentVersion) ? $currentVersion : DEFAULT_VERSION }}';
 </script>
-
-<script>
-    var _gaq=[['_setAccount','UA-23865777-1'],['_trackPageview']];
-    (function(d,t){
-        var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
-        g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
-        s.parentNode.insertBefore(g,s)
-    }(document,'script'));
-</script>
-
-<!-- HubSpot -->
-<script type="text/javascript" id="hs-script-loader" async defer src="//js-na1.hs-scripts.com/45240648.js"></script>
 
 <div class="fixed">
     <input type="text">

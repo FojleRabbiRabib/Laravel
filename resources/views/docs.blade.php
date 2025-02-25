@@ -3,8 +3,6 @@
 @section('content')
     <x-accessibility.skip-to-content-link />
 
-    <x-header-news-bar />
-
     <div class="relative dark:bg-dark-700" id="docsScreen">
         <div class="relative lg:flex lg:items-start">
             <aside class="hidden fixed top-0 bottom-0 left-0 z-20 w-16 bg-gradient-to-b from-gray-100 to-white transition-all duration-300 lg:sticky lg:w-80 lg:shrink-0 lg:flex lg:flex-col lg:justify-end lg:items-end 2xl:max-w-lg 2xl:w-full dark:from-dark-800 dark:to-dark-700">
@@ -227,7 +225,6 @@
 
                             <x-accessibility.main-content-wrapper>
                                 {!! $content !!}
-                                <script async type="text/javascript" src="//cdn.carbonads.com/carbon.js?serve=CKYILK3E&placement=laravelcom" id="_carbonads_js"></script>
                             </x-accessibility.main-content-wrapper>
                         </section>
                     </section>
